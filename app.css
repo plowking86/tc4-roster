@@ -46,3 +46,12 @@
 .tc7-cancel{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:var(--card2);color:#409cff;font:inherit;font-size:16px;cursor:pointer}
 
 .tc7-person,.tc7-person *{-webkit-tap-highlight-color:transparent}
+
+.tc8-summary{margin:16px 0 12px}
+.tc8-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tc8-head h2{font-size:18px;margin:0}
+.tc8-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--sep);font-size:15px;font-variant-numeric:tabular-nums}
+.tc8-row strong{font-weight:500;white-space:nowrap}
+.tc8-row.total,.tc8-row.total strong{font-weight:700}
+.tc8-row.net{font-size:20px;color:var(--green);border-bottom:0;padding-bottom:0}
+.tc4-deductions button[type=submit]{align-self:stretch;margin:4px 0 0}

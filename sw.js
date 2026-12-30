@@ -1,9 +1,9 @@
-const CACHE = "tc4-roster-static-v7";
+const CACHE = "tc4-roster-static-v8";
 const PRECACHE = [
   "./",
   "./index.html",
-  "./app.js?v=7",
-  "./app.css?v=7",
+  "./app.js?v=8",
+  "./app.css?v=8",
   "./manifest.webmanifest",
   "./apple-touch-icon.png",
   "./favicon.png",
