@@ -576,9 +576,9 @@ const grades = {
         "suburbanAllowance":  false,
         "excessHoursThreshold": opsExcessHoursThreshold,
         "payRates": OAL,
-        "earlyShiftRates": earlyShiftRatesSal,
-        "afternoonShiftRates": afternoonShiftRatesSal,
-        "nightShiftRates": nightShiftRatesSal,
+        "earlyShiftRates": earlyShiftRatesTPW,
+        "afternoonShiftRates": afternoonShiftRatesTPW,
+        "nightShiftRates": nightShiftRatesTPW,
         "colour": "rgb(39, 121, 66)",
         "startDate": "2024-03-10",
         "endDate": ""

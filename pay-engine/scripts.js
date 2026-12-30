@@ -307,7 +307,7 @@ class PayElement {
      */
     calculateValue() {
         let val = parseFloat((this.rate * parseFloat(this.hours.toFixed(4))));
-        if(["annualLeave", "longServiceLeaveFull", "longServiceLeaveHalf", "phCredit", "sickFull", "sickPart"].includes(this.payType)) {
+        if(this.payType == "nonRosPH" && typeof getPayGrade == "function" && getPayGrade() == "tc4" || ["annualLeave", "longServiceLeaveFull", "longServiceLeaveHalf", "phCredit", "sickFull", "sickPart"].includes(this.payType)) {
             return parseFloat(val.toFixed(2)); //adjust precision for annual leave as payroll rounds to 2 decimal places for EACH DAY of Leave.
         } 
         else return val;
@@ -419,9 +419,9 @@ class PayElement {
             case "ot250": payClassName = "OT 2.5"; break;
             case "rost+50": payClassName = "Rost+50%"; break;
             case "rost+100": payClassName = "Rost+100%"; break;
-            case "earlyShift": payClassName = "Early Shift"; break;
+            case "earlyShift": payClassName = window.tc4BridgeActive && getPayGrade() == "tc4" ? "Early Morning Shift - TPW" : "Early Shift"; break;
             case "afternoonShift": payClassName = "Arvo Shift"; break;
-            case "nightShift": payClassName = "Night Shift"; break;
+            case "nightShift": payClassName = window.tc4BridgeActive && getPayGrade() == "tc4" ? "Night Shift - TPW" : "Night Shift"; break;
             case "metroSig2": payClassName = "Suburban Allce."; break;
             case "suburbanAllowanceSupp": payClassName = "Metro Sig2 Supp"; break;
             case "relExp": payClassName = "Rel-Exp"; break;
@@ -2471,6 +2471,13 @@ function updateResults() {
             }
         });
     });
+    if(window.tc4BridgeActive && getPayGrade() == "tc4") {
+        groupedElements.forEach(function(e){
+            if(["normal","rost+50"].includes(e.payType) && !e.ojt && !e.higherDuties) {
+                e.value = e.hours * e.rate;
+            }
+        });
+    }
     groupedElements.sort(function(a,b){return a.sortIndex - b.sortIndex}); //sort pay elements according to defined sort order (defined in Pay Elements class)
 
     resultArea.innerHTML = ""; //clear existing results
@@ -3334,7 +3341,7 @@ function updateShiftPayTable() {
                         shiftPay[day].push(new PayElement("overtime", Math.min(normalHours, shiftOrdinaryHours), day, rateTables, s.ojtShift, higherDuties));
                     }
                     else {
-                        shiftPay[day].push(new PayElement("normal", Math.min(normalHours, shiftOrdinaryHours), day, rateTables, s.ojtShift, higherDuties));
+                        shiftPay[day].push(new PayElement(s.sick && !s.ph && getPayGrade() == "tc4" ? "sickFull" : "normal", Math.min(normalHours, shiftOrdinaryHours), day, rateTables, s.ojtShift, higherDuties));
                     }
                 }
 

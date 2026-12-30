@@ -185,6 +185,20 @@
       updateOptionsButtons();
       updateShiftPayTable();
 
+      if (input.confirmedAllowances) {
+        var confirmed = input.confirmedAllowances;
+        var types = confirmed.map(function (c) { return c.type; });
+        shiftPay.forEach(function (day, idx) {
+          shiftPay[idx] = day.filter(function (e) { return types.indexOf(e.payType) < 0; });
+        });
+        var grade = getActiveGrades()[getPayGrade()];
+        confirmed.forEach(function (c) {
+          var tables = { gradeRates: grade.payRates, earlyShiftRates: grade.earlyShiftRates, afternoonShiftRates: grade.afternoonShiftRates, nightShiftRates: grade.nightShiftRates };
+          shiftPay[c.day == null ? 13 : c.day].push(new PayElement(c.type, c.hours, c.day == null ? 13 : c.day, tables, false, false));
+        });
+      }
+      window.tc4BridgeActive = true;
+
       var grouped = document.querySelector('input[name="resultsView"][value="grouped"]');
       if (grouped) grouped.checked = true;
       updateResults();
@@ -196,6 +210,13 @@
       var days = readDays(input.commencing);
       if (grouped) grouped.checked = true;
       updateResults();
+
+      if (input.confirmedAllowances) {
+        days.forEach(function (d) {
+          d.elements = d.elements.filter(function (e) { return !["Early Morning Shift - TPW", "Night Shift - TPW"].includes(e.name); });
+          d.total = d.elements.reduce(function (sum, e) { return sum + e.value; }, 0);
+        });
+      }
 
       var hours = [];
       var hourNodes = document.querySelectorAll(".shift-hours");
@@ -221,6 +242,7 @@
     } catch (err) {
       return { ok: false, error: String(err && err.message ? err.message : err) };
     } finally {
+      window.tc4BridgeActive = false;
       restorePrefix(prefix, saved);
     }
   };

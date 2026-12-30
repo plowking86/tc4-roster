@@ -1,9 +1,9 @@
-const CACHE = "tc4-roster-static-v3";
+const CACHE = "tc4-roster-static-v4";
 const PRECACHE = [
   "./",
   "./index.html",
-  "./app.js?v=3",
-  "./app.css?v=3",
+  "./app.js?v=4",
+  "./app.css?v=4",
   "./manifest.webmanifest",
   "./apple-touch-icon.png",
   "./favicon.png",
@@ -35,7 +35,9 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       try {
-        const res = await fetch(req);
+        const res = await (url.pathname.endsWith(".enc.json") || url.searchParams.has("v") || url.pathname.endsWith("engine.html") || req.mode === "navigate"
+          ? fetch(req.url, { cache: "no-store", credentials: "same-origin" })
+          : fetch(req));
         if (res && res.ok) await cache.put(req, res.clone());
         return res;
       } catch {
