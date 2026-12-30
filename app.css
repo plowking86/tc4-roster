@@ -3,3 +3,30 @@
 .tc4-deductions{margin:12px 0}.tc4-deductions summary{cursor:pointer;font-weight:600}.tc4-deductions form,.tc4-deductions label{display:flex;flex-direction:column;gap:8px;margin-top:12px}.tc4-deductions input{font:inherit;color:inherit;background:transparent;border:1px solid #888;border-radius:8px;padding:10px;width:100%;box-sizing:border-box}.tc4-deductions button{align-self:flex-start;padding:8px 0}
 
 .confirm-picker{margin:16px 0}.confirm-title{font-size:13px;font-weight:600;color:var(--sub2);margin-bottom:8px}.confirm-options{display:flex;background:var(--card2);border-radius:10px;padding:3px;gap:3px}.confirm-options button{flex:1 1 0;min-width:0;min-height:40px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:500;padding:7px 4px;cursor:pointer;overflow-wrap:anywhere}.confirm-options button.on{background:#636366;font-weight:600;box-shadow:0 1px 3px #0006}.confirm-options button.on.confirmed{color:var(--green)}.confirm-options button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}.confirm-note{font-size:12px;line-height:1.4;color:var(--sub2);margin-top:8px}.pending-pay{margin:12px 0;border:1px solid #ff9f0a66}.pending-pay .confirm-title{color:var(--orange)}.pending-amount{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.day .x{max-width:100%;text-align:center;overflow-wrap:anywhere}.day{min-width:0}
+
+.tc6-panel{margin:12px 0;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+.tc6-sync{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.tc6-sync:active{opacity:.75}.tc6-icon{font-size:21px;line-height:1}
+.tc6-setup-link{display:block;margin:10px auto 0;color:var(--blue);border:0;background:none;font:inherit;font-size:14px;cursor:pointer}
+.tc6-panel>*:not(.tc6-sync):not(.tc6-setup-link){text-align:left}
+.tc6-note{margin-top:14px;padding:14px;background:var(--card2);border-radius:12px;font-size:15px;line-height:1.4}
+.tc6-note p{font-size:14px;color:var(--sub2)}
+.tc6-link{display:block;margin:10px 0;color:var(--blue);font-size:15px}
+.tc6-screen{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--text);overflow:auto;padding-top:var(--safe-top)}
+.tc6-screen-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#1c1c1ef2;border-bottom:1px solid var(--sep);font-size:17px}
+.tc6-screen-body{max-width:680px;margin:auto;padding:16px 18px calc(32px + var(--safe-bottom));font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.tc6-screen-body h3{font-size:20px;margin:26px 0 10px}
+.tc6-preview{width:100%;min-height:180px;box-sizing:border-box;margin-top:10px;background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:10px;font:12px ui-monospace,monospace}
+.tc6-swap{margin:12px 0}.tc6-form,.tc6-recorded{padding:14px;background:var(--bg);border-radius:12px;margin-bottom:10px}
+.tc6-field{display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:13px;color:var(--sub2);min-width:0}
+.tc6-field input,.tc6-field select{width:100%;box-sizing:border-box;min-height:42px;border:0;border-radius:9px;background:var(--card2);color:var(--text);font:inherit;font-size:16px;padding:8px 10px;color-scheme:dark}
+.tc6-options{max-height:220px;overflow:auto;background:var(--card2);border-radius:10px;padding:0 10px}
+.tc6-option{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--sep);background:none;color:var(--text);padding:10px 0;font:inherit;font-size:14px;cursor:pointer}
+.tc6-option:last-child{border-bottom:0}.tc6-option span{font-size:13px;color:var(--sub2)}
+.tc6-option:focus{outline:2px solid var(--blue)}
+.tc6-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc6-swap .primary,.tc6-note .primary{width:100%;margin-top:10px}
+.tc6-secondary{width:100%;margin-top:8px}.tc6-recorded{border:1px solid #ff9f0a66}
+.tc6-recorded .lock-btn{margin-top:10px;width:100%}
+.tc6-error{color:var(--red);font-size:13px;margin-top:8px}
+.day .tc6-swapped{color:var(--orange);max-width:100%;font-size:8px;overflow-wrap:anywhere}
